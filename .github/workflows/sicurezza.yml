@@ -1,0 +1,39 @@
+name: sicurezza
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dipendenze:
+    if: ${{ !github.event.repository.private || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # falle note, licenze, provenienza
+      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2
+        with:
+          command: check advisories licenses bans sources
+  pdfium:
+    if: ${{ !github.event.repository.private || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: La libreria inclusa è quella pubblicata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          build=$(sed -n 's/^BUILD=\([0-9]*\).*/\1/p' third_party/pdfium/VERSION)
+          mkdir ufficiale
+          gh release download "chromium/$build" -R bblanchon/pdfium-binaries -p pdfium-win-x64.tgz -D ufficiale
+          tar -xzf ufficiale/pdfium-win-x64.tgz -C ufficiale
+          sha256sum ufficiale/bin/pdfium.dll third_party/pdfium/pdfium.dll
+          cmp ufficiale/bin/pdfium.dll third_party/pdfium/pdfium.dll

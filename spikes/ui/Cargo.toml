@@ -1,0 +1,45 @@
+[package]
+name = "turbopdf-spike-ui"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+gpui-kit = "=1.2.0"
+rf-glass = { git = "https://github.com/gelenmedya/rustyfiles", rev = "17ef24f61da98ee1599dec87a037509cf9e68e37" }
+raw-window-handle = "0.6"
+anyhow = "1"
+log = "0.4"
+env_logger = "0.11"
+image = { version = "0.25", default-features = false }
+futures = "0.3"
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_UI_WindowsAndMessaging"] }
+turbopdf-spike-ipc = { path = "../ipc" }
+
+[profile.release]
+debug = "line-tables-only"
+
+[patch.crates-io]
+gpui_derive_refineable = { git = "https://github.com/gelenmedya/rf-gpui", rev = "99997d0a547bdcf5295c26cd5b29f4f0e21166e0" }
+gpui = { git = "https://github.com/gelenmedya/rf-gpui", rev = "99997d0a547bdcf5295c26cd5b29f4f0e21166e0" }
+gpui-macros = { git = "https://github.com/gelenmedya/rf-gpui", rev = "99997d0a547bdcf5295c26cd5b29f4f0e21166e0" }
+gpui_platform = { git = "https://github.com/gelenmedya/rf-gpui", rev = "99997d0a547bdcf5295c26cd5b29f4f0e21166e0" }
+gpui_platform_apple = { git = "https://github.com/gelenmedya/rf-gpui", rev = "99997d0a547bdcf5295c26cd5b29f4f0e21166e0" }
+gpui_platform_ios = { git = "https://github.com/gelenmedya/rf-gpui", rev = "99997d0a547bdcf5295c26cd5b29f4f0e21166e0" }
+gpui_platform_linux = { git = "https://github.com/gelenmedya/rf-gpui", rev = "99997d0a547bdcf5295c26cd5b29f4f0e21166e0" }
+gpui_platform_macos = { git = "https://github.com/gelenmedya/rf-gpui", rev = "99997d0a547bdcf5295c26cd5b29f4f0e21166e0" }
+gpui_platform_web = { git = "https://github.com/gelenmedya/rf-gpui", rev = "99997d0a547bdcf5295c26cd5b29f4f0e21166e0" }
+gpui_platform_windows = { git = "https://github.com/gelenmedya/rf-gpui", rev = "99997d0a547bdcf5295c26cd5b29f4f0e21166e0" }
+gpui_renderer_d3d11 = { git = "https://github.com/gelenmedya/rf-gpui", rev = "99997d0a547bdcf5295c26cd5b29f4f0e21166e0" }
+gpui_renderer_metal = { git = "https://github.com/gelenmedya/rf-gpui", rev = "99997d0a547bdcf5295c26cd5b29f4f0e21166e0" }
+gpui_renderer_wgpu = { git = "https://github.com/gelenmedya/rf-gpui", rev = "99997d0a547bdcf5295c26cd5b29f4f0e21166e0" }
+gpui_scheduler = { git = "https://github.com/gelenmedya/rf-gpui", rev = "99997d0a547bdcf5295c26cd5b29f4f0e21166e0" }
+gpui_shared_string = { git = "https://github.com/gelenmedya/rf-gpui", rev = "99997d0a547bdcf5295c26cd5b29f4f0e21166e0" }
+gpui_util = { git = "https://github.com/gelenmedya/rf-gpui", rev = "99997d0a547bdcf5295c26cd5b29f4f0e21166e0" }
+gpui_http_client = { git = "https://github.com/gelenmedya/rf-gpui", rev = "99997d0a547bdcf5295c26cd5b29f4f0e21166e0" }
+gpui_refineable = { git = "https://github.com/gelenmedya/rf-gpui", rev = "99997d0a547bdcf5295c26cd5b29f4f0e21166e0" }
+gpui_sum_tree = { git = "https://github.com/gelenmedya/rf-gpui", rev = "99997d0a547bdcf5295c26cd5b29f4f0e21166e0" }
+accesskit_windows = { git = "https://github.com/gelenmedya/rf-gpui", rev = "99997d0a547bdcf5295c26cd5b29f4f0e21166e0" }
+gpui-component = { path = "../../vendor/gpui-component" }

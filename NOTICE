@@ -1,0 +1,6 @@
+turboPDF
+Copyright 2026 Gli autori di turboPDF
+
+Questo prodotto contiene software di altri autori, ognuno con la propria licenza:
+PDFium in third_party/pdfium, gpui-component in vendor/gpui-component, e i
+componenti elencati nel file LICENZE.txt di ogni archivio distribuito.

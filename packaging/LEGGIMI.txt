@@ -1,0 +1,25 @@
+turboPDF - lettore, editor e convertitore di PDF per Windows 10 e 11 (64 bit)
+
+SENZA INSTALLARE
+Avvia turboPDF.exe tenendo insieme tutti i file di questa cartella.
+
+INSTALLARE
+Avvia Installa.cmd. turboPDF va in %LOCALAPPDATA%\Programs\turboPDF, solo per il tuo utente e senza
+diritti di amministratore. Aggiunge il menu Start, «Apri con», il tasto destro sui file e «Invia a».
+L'app predefinita per i PDF si sceglie nelle Impostazioni di Windows.
+Il programma non è firmato: Windows può mostrare un avviso al primo avvio.
+
+TOGLIERE
+Impostazioni di Windows > App > turboPDF > Disinstalla. Le preferenze restano in %APPDATA%\turboPDF:
+se non ti servono cancella quella cartella.
+
+RETE
+turboPDF usa la rete solo se accendi l'assistente e gli fai una domanda, se indichi un servizio di
+marca temporale mentre firmi, o se apri un collegamento.
+
+RIGA DI COMANDO
+turbopdf-cli.exe aiuto
+
+LICENZA
+turboPDF è distribuito con licenza Apache-2.0, senza garanzie. In LICENZE.txt il testo completo e i
+componenti di altri autori.

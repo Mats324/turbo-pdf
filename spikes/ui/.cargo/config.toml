@@ -1,0 +1,4 @@
+[build]
+target-dir = "C:/turbopdf-target/ui"
+[net]
+git-fetch-with-cli = true

@@ -1,0 +1,19 @@
+[package]
+name = "turbopdf-convert"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+turbopdf-core.workspace = true
+turbopdf-cos.workspace = true
+anyhow.workspace = true
+image.workspace = true
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+rust_xlsxwriter = "0.107"
+unicode-normalization = "0.1"
+pulldown-cmark = { version = "0.13", default-features = false }
+
+[dev-dependencies]
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }

@@ -1,0 +1,61 @@
+turbopdf-cli <comando> <file> [opzioni]      --password <p> per i file protetti
+
+Lettura
+  info <pdf>                                 pagine, misure, indice, protezione, firme
+  testo <pdf> [--pagine 1-3]                 estrae il testo
+  cerca <pdf> <parole> [--parola-intera] [--maiuscole]
+  disegna <pdf> --in <cartella> [--pagine 1-3] [--dpi 150]
+  commenti <pdf>                             elenca i commenti
+  commenta <pdf> --cerca <parole> --out <pdf> [--tipo evidenzia|sottolinea|barra] [--testo t]
+  stampa <pdf> [--stampante nome] [--su-file <file>] [--pagine 1-3] [--copie 1]
+
+Pagine
+  unisci <file...> --out <pdf>               PDF e immagini, con indice e moduli
+  dividi <pdf> --in <cartella> (--ogni 10 | --segnalibri | --gruppi "1-3;4-")
+  estrai <pdf> --pagine 1,3-5 --out <pdf>
+  pagine <pdf> --out <pdf> [--ruota 90] [--elimina 2,5] [--duplica 1] [--formato a4] [--per-foglio 2x2] [--pagine 1-3]
+
+Strumenti, anche su molti file: --in <cartella>
+  comprimi <file...> [--livello leggero|medio|forte]
+  proteggi <file...> --apri <password> [--proprietario <password>] [--vieta stampa,copia,modifica,commenti]
+  sproteggi <file> --password <p>
+  filigrana <file...> --testo BOZZA [--opacita 0.25] [--angolo 45] [--sotto]
+  righe <file...> --testo "{pagina} / {totale}" [--dove basso-destra] [--inizio 1] [--cifre 6]
+  appiattisci | pulisci | togli-vuote <file...>
+  censura <file...> --termini "nome;IT60X054"  [--scritta OMISSIS]
+
+  sequenza <file...> --passi ocr,comprimi,pdfa   più operazioni di fila, con le loro opzioni
+
+Moduli
+  campi <pdf> [--csv]
+  compila <pdf> --out <pdf> [--csv <file>] [nome=valore ...]
+
+Modifica
+  paragrafi <pdf> --pagina 1                 elenca i paragrafi modificabili
+  riscrivi <pdf> --pagina 1 (--paragrafo 3 --testo "…" | --trova a --sostituisci b) --out <pdf>
+
+  sostituisci <pdf> --trova a --con b --out <pdf> [--maiuscole] [--parola-intera]
+
+Struttura
+  indice <pdf> [--da-titoli --out <pdf>]     mostra l'indice o lo crea dai titoli
+  proprieta <pdf> [--titolo t] [--autore t] [--oggetto t] [--parole t] [--lingua it-IT] [--out <pdf>]
+  allegati <pdf> [--estrai <cartella>] [--aggiungi <file> --out <pdf>] [--togli <nome> --out <pdf>]
+  livelli <pdf> [--mostra <nome> | --nascondi <nome>] [--out <pdf>]
+  accessibilita <pdf> [--correggi --titolo t --lingua it-IT --out <pdf>]
+
+  struttura <pdf> --out <pdf> --lingua it [--titolo t] [--dichiara]   la rende leggibile ai lettori di schermo (PDF/UA)
+  ascolta <pdf>                              la struttura nell'ordine in cui la legge uno screen reader
+  figure <pdf> [--descrivi 1 --testo "…" --out <pdf>]   elenca le figure e le loro descrizioni
+
+Conversioni, anche su molti file: --in <cartella>
+  ocr <file...> [--lingua it-IT] [--modificabile]      lingue: elenca quelle installate in Windows
+  esporta <file...> --formato docx|xlsx|pptx|md|html|txt|epub|csv|png|jpg|tiff
+  crea <file...>                             PDF da Office, immagini, Markdown, HTML, testo
+  pdfa <file...>                             prepara per l'archiviazione (PDF/A-2b)
+  confronta <vecchio> <nuovo> --out <pdf>
+  trova-campi <pdf> --out <pdf>              crea i campi dove c'è da compilare
+
+Firme digitali
+  certificati                                quelli personali di Windows
+  firma <pdf> --out <pdf> (--certificato <nome> | --pfx <file> --pfx-password <p>) [--pagina 1] [--motivo t] [--luogo t] [--marca <url>] [--certifica 1|2|3]
+  verifica <pdf>

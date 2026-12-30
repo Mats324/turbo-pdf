@@ -1,0 +1,11 @@
+target/
+dist/
+*.log
+*.pdb
+__pycache__/
+# certificati e chiavi non entrano mai
+*.p12
+*.pfx
+*.pem
+.env
+.claude/settings.local.json

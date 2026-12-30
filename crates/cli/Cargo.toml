@@ -1,0 +1,21 @@
+[package]
+name = "turbopdf-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "turbopdf-cli"
+path = "src/main.rs"
+
+[dependencies]
+turbopdf-core.workspace = true
+turbopdf-render.workspace = true
+turbopdf-cos.workspace = true
+turbopdf-batch.workspace = true
+anyhow.workspace = true
+image.workspace = true
+turbopdf-win.workspace = true
+turbopdf-sign.workspace = true
+turbopdf-ocr.workspace = true

@@ -1,0 +1,13 @@
+[package]
+name = "turbopdf-sign"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+turbopdf-core.workspace = true
+turbopdf-cos.workspace = true
+anyhow.workspace = true
+sha2.workspace = true
+windows = { workspace = true, features = ["Win32_Foundation", "Win32_Security_Cryptography", "Win32_Security_Cryptography_UI", "Win32_System_SystemInformation", "Win32_System_Time"] }

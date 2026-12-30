@@ -1,0 +1,19 @@
+[package]
+name = "turbopdf-spike-engine"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+turbopdf-spike-ipc = { path = "../ipc" }
+anyhow = "1"
+libloading = "0.9"
+lopdf = "=0.48.0"
+ttf-parser = "0.25"
+subsetter = "0.2"
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_System_Threading"] }
+
+[profile.release]
+debug = "line-tables-only"

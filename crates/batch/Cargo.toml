@@ -1,0 +1,16 @@
+[package]
+name = "turbopdf-batch"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+turbopdf-core.workspace = true
+turbopdf-render.workspace = true
+turbopdf-cos.workspace = true
+turbopdf-convert.workspace = true
+turbopdf-ocr.workspace = true
+turbopdf-win.workspace = true
+anyhow.workspace = true
+image.workspace = true

@@ -1,0 +1,19 @@
+# Prove su una macchina pulita, per le proposte di modifica.
+name: ci
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # gli script lavorano da C:\turbopdf, come in locale
+      - run: New-Item -ItemType Junction C:\turbopdf -Target $env:GITHUB_WORKSPACE
+        shell: pwsh
+      - run: rustup toolchain install stable --profile minimal
+        shell: pwsh
+      - run: C:\turbopdf\build.ps1 -Test -Fast -App
+        shell: pwsh

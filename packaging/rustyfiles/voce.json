@@ -1,0 +1,18 @@
+{
+  "id": "turbopdf",
+  "name": "turboPDF",
+  "version": "0.1.1",
+  "license": "Apache-2.0",
+  "by": "community",
+  "author": "DA-COMPILARE",
+  "experimental": true,
+  "source": "https://github.com/DA-COMPILARE/turboPDF",
+  "files": {
+    "x64": { "url": "https://github.com/DA-COMPILARE/turboPDF/releases/download/v0.1.1/turbopdf-0.1.1-x64.zip", "sha256": "DA-COMPILARE", "size": 0 }
+  },
+  "uninstall": "--disinstalla",
+  "icon": "https://github.com/DA-COMPILARE/turboPDF/releases/download/v0.1.1/turbopdf-256.png",
+  "summary": "Read, edit, convert, redact and sign PDFs",
+  "description": "A native PDF reader and editor: comments, text and picture editing, page tools, true redaction, forms, OCR through Windows, Office conversions, PDF/A, digital signatures and comparison. It uses the network only when you turn on the assistant and ask it a question (the text of the chosen pages goes to Anthropic with your own key), when you enter a timestamp service while signing, or when you open a link.",
+  "usage": "Open a PDF from the window or drop it there. Ctrl+K lists every command. Settings are kept in %APPDATA%\\turboPDF."
+}

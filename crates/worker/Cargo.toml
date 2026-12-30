@@ -1,0 +1,13 @@
+[package]
+name = "turbopdf-worker"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+turbopdf-core.workspace = true
+turbopdf-ipc.workspace = true
+libloading = "0.9"
+windows = { workspace = true, features = ["Win32_Foundation", "Win32_Security", "Win32_System_Threading", "Win32_System_SystemServices"] }

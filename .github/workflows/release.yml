@@ -1,0 +1,77 @@
+# Con un'etichetta v* pubblica; avviata a mano costruisce e prova soltanto.
+name: release
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions: {}
+concurrency: release-${{ github.ref }}
+jobs:
+  # qui gira codice di terzi: può solo leggere
+  costruisci:
+    if: ${{ !github.event.repository.private }}
+    runs-on: windows-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # gli script lavorano da C:\turbopdf, come in locale
+      - run: New-Item -ItemType Junction C:\turbopdf -Target $env:GITHUB_WORKSPACE
+        shell: pwsh
+      - name: L'etichetta è la versione del programma
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        run: |
+          $v = [regex]::Match((Get-Content C:\turbopdf\Cargo.toml -Raw), '(?m)^version = "(.+?)"').Groups[1].Value
+          if ($env:GITHUB_REF_NAME -ne "v$v") { throw "Etichetta $env:GITHUB_REF_NAME, versione $v" }
+      - run: rustup toolchain install stable --profile minimal
+        shell: pwsh
+      - run: C:\turbopdf\build.ps1 -Test -Fast -App
+        shell: pwsh
+      - run: C:\turbopdf\pacchetto.ps1
+        shell: pwsh
+      - name: Le versioni fissate non sono cambiate
+        run: git diff --exit-code
+        shell: pwsh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pacchetto
+          path: |
+            dist/*.zip
+            dist/*.sha256
+          if-no-files-found: error
+          retention-days: 3
+  # qui si scrive, ma non si esegue nulla di ciò che è stato costruito
+  pubblica:
+    needs: costruisci
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: pacchetto
+          path: dist
+      - run: cd dist && sha256sum -c *.sha256
+      # chi scarica può controllare che l'archivio nasca da questo codice: gh attestation verify <file> -R <repository>
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/*.zip
+      - name: Pubblica, con le note scritte in CHANGELOG.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          awk -v v="$v" '/^## /{on = ($2 == v); next} on' CHANGELOG.md | sed "s#](docs/#](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/docs/#g" > novita.md
+          test -s novita.md
+          sed -e "s/VERSIONE/$v/g" -e "s#REPOSITORY#$GITHUB_REPOSITORY#g" packaging/VERSIONE.md | cat - novita.md > note.md
+          gh release create "$GITHUB_REF_NAME" dist/*.zip dist/*.sha256 crates/app/assets/turbopdf-256.png --verify-tag --title "turboPDF $v" --notes-file note.md

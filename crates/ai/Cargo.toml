@@ -1,0 +1,17 @@
+[package]
+name = "turbopdf-ai"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+turbopdf-core.workspace = true
+anyhow.workspace = true
+# TLS di Windows: niente secondo archivio di certificati da tenere aggiornato
+anthropic = { version = "=0.5.0", default-features = false, features = ["native-tls"] }
+tokio = { version = "1", features = ["rt", "time", "macros", "net"] }
+
+[dev-dependencies]
+anthropic = { version = "=0.5.0", default-features = false, features = ["native-tls", "test-util"] }
+serde_json.workspace = true
